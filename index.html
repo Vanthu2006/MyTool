@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trang tải xuống và cập nhật MyTool">
+    <title>MyTool - Download & Update</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">M</div>
+                <div>
+                    <div class="brand-name">MY<span>TOOL</span></div>
+                    <div class="brand-sub">Video • AI • Subtitle • Render</div>
+                </div>
+            </div>
+
+            <a class="github-link" id="githubLink" href="#" target="_blank" rel="noopener">
+                GitHub
+            </a>
+        </header>
+
+        <main>
+            <section class="hero card">
+                <div class="hero-badge">MYTOOL SOFTWARE</div>
+
+                <h1>Công cụ xử lý Video & AI</h1>
+
+                <p class="hero-text">
+                    Tải video, xử lý phụ đề, dịch AI, voice và render video
+                    trong một công cụ duy nhất.
+                </p>
+
+                <div class="version-panel">
+                    <div>
+                        <div class="label">Phiên bản mới nhất</div>
+                        <div id="version" class="version-value">Đang kiểm tra...</div>
+                    </div>
+
+                    <div class="version-meta">
+                        <span id="releaseDate">--</span>
+                        <span id="fileSize">--</span>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <a id="downloadButton" class="btn btn-primary disabled" href="#">
+                        TẢI MYTOOL
+                    </a>
+
+                    <a id="releaseButton" class="btn btn-secondary" href="#" target="_blank" rel="noopener">
+                        XEM RELEASE
+                    </a>
+                </div>
+
+                <div id="status" class="status">
+                    Đang tải thông tin phiên bản...
+                </div>
+            </section>
+
+            <section class="grid">
+                <div class="card section-card">
+                    <div class="section-title">Có gì mới</div>
+                    <div id="changelog" class="changelog">
+                        <div class="loading-line"></div>
+                        <div class="loading-line short"></div>
+                        <div class="loading-line"></div>
+                    </div>
+                </div>
+
+                <div class="card section-card">
+                    <div class="section-title">Tính năng chính</div>
+
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">↓</div>
+                            <div>
+                                <strong>Tải video</strong>
+                                <span>YouTube / nguồn được MyTool hỗ trợ</span>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">AI</div>
+                            <div>
+                                <strong>Dịch & xử lý AI</strong>
+                                <span>Phụ đề, nội dung và công cụ AI</span>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">CC</div>
+                            <div>
+                                <strong>Subtitle</strong>
+                                <span>Nhận diện và xử lý phụ đề</span>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">▶</div>
+                            <div>
+                                <strong>Render video</strong>
+                                <span>Hỗ trợ tăng tốc phần cứng khi khả dụng</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card system-card">
+                <div>
+                    <div class="section-title">Yêu cầu hệ thống</div>
+                    <p>Windows 10 / 11 64-bit • Khuyến nghị GPU NVIDIA cho render NVENC.</p>
+                </div>
+                <div class="security-note">
+                    <strong>An toàn cập nhật</strong>
+                    <span>MyTool có thể dùng SHA-256 để xác minh file cập nhật trước khi cài.</span>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>© <span id="year"></span> MyTool</span>
+            <span>Trang tải xuống & cập nhật chính thức</span>
+        </footer>
+    </div>
+
+    <script>
+        const VERSION_URL = "version.json?t=" + Date.now();
+
+        const versionEl = document.getElementById("version");
+        const releaseDateEl = document.getElementById("releaseDate");
+        const fileSizeEl = document.getElementById("fileSize");
+        const changelogEl = document.getElementById("changelog");
+        const downloadButton = document.getElementById("downloadButton");
+        const releaseButton = document.getElementById("releaseButton");
+        const githubLink = document.getElementById("githubLink");
+        const statusEl = document.getElementById("status");
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        function escapeHtml(value) {
+            return String(value)
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+        }
+
+        fetch(VERSION_URL, { cache: "no-store" })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("HTTP " + response.status);
+                }
+                return response.json();
+            })
+            .then(data => {
+                versionEl.textContent = "v" + (data.version || "0.0.0");
+                releaseDateEl.textContent = data.release_date || "";
+                fileSizeEl.textContent = data.file_size || "";
+
+                const notes = Array.isArray(data.notes) ? data.notes : [];
+                changelogEl.innerHTML = notes.length
+                    ? notes.map(item => `
+                        <div class="change-item">
+                            <span class="check">✓</span>
+                            <span>${escapeHtml(item)}</span>
+                        </div>
+                    `).join("")
+                    : '<div class="muted">Chưa có ghi chú phiên bản.</div>';
+
+                if (data.download_url) {
+                    downloadButton.href = data.download_url;
+                    downloadButton.classList.remove("disabled");
+                }
+
+                if (data.release_url) {
+                    releaseButton.href = data.release_url;
+                } else {
+                    releaseButton.style.display = "none";
+                }
+
+                if (data.github_url) {
+                    githubLink.href = data.github_url;
+                } else {
+                    githubLink.style.display = "none";
+                }
+
+                statusEl.textContent = data.mandatory
+                    ? "Đây là bản cập nhật bắt buộc."
+                    : "Bạn đang xem phiên bản MyTool mới nhất.";
+            })
+            .catch(error => {
+                versionEl.textContent = "Không thể kiểm tra";
+                releaseDateEl.textContent = "";
+                fileSizeEl.textContent = "";
+
+                changelogEl.innerHTML = `
+                    <div class="error-box">
+                        Không tải được version.json. Hãy kiểm tra lại cấu hình GitHub Pages.
+                    </div>
+                `;
+
+                statusEl.textContent = "Lỗi tải thông tin phiên bản.";
+                console.error(error);
+            });
+    </script>
+</body>
+</html>

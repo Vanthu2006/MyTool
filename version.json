@@ -1,0 +1,16 @@
+{
+    "version": "0.8.0",
+    "release_date": "2026-08-12",
+    "file_size": "Cập nhật sau",
+    "download_url": "https://github.com/Vanthu2006/MyTool/releases/latest",
+    "release_url": "https://github.com/Vanthu2006/MyTool/releases/latest",
+    "github_url": "https://github.com/Vanthu2006/MyTool",
+    "mandatory": false,
+    "sha256": "",
+    "notes": [
+        "Phiên bản website cập nhật đầu tiên của MyTool",
+        "Hỗ trợ hiển thị phiên bản mới nhất từ version.json",
+        "Nút tải MyTool có thể liên kết trực tiếp tới GitHub Releases",
+        "Sẵn sàng tích hợp kiểm tra cập nhật tự động vào MyTool"
+    ]
+}

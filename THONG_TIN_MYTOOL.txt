@@ -1,0 +1,21 @@
+MYTOOL - THÔNG TIN ĐÃ CẤU HÌNH
+================================
+
+GitHub username: Vanthu2006
+Repository: MyTool
+
+Repository URL:
+https://github.com/Vanthu2006/MyTool
+
+GitHub Pages URL dự kiến:
+https://vanthu2006.github.io/MyTool/
+
+File kiểm tra phiên bản:
+https://vanthu2006.github.io/MyTool/version.json
+
+Bước tiếp theo:
+1. Tạo repository tên MyTool trên GitHub.
+2. Upload toàn bộ file trong thư mục này lên repository.
+3. Bật GitHub Pages từ branch main, thư mục /(root).
+4. Tạo Release đầu tiên và upload MyTool.
+5. Cập nhật download_url trong version.json thành link file release trực tiếp.

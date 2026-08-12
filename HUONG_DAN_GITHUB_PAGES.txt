@@ -1,0 +1,136 @@
+HƯỚNG DẪN ĐƯA WEBSITE MYTOOL LÊN GITHUB PAGES
+================================================
+
+BƯỚC 1 - TẠO TÀI KHOẢN GITHUB
+------------------------------
+Nếu chưa có, tạo tài khoản GitHub.
+
+BƯỚC 2 - TẠO REPOSITORY
+------------------------
+Tạo repository mới tên:
+
+MyTool
+
+Có thể để Public để GitHub Pages hoạt động đơn giản nhất.
+
+BƯỚC 3 - UPLOAD FILE
+---------------------
+Upload các file sau vào thư mục gốc của repository:
+
+index.html
+style.css
+version.json
+README.md
+
+BƯỚC 4 - SỬA Vanthu2006
+------------------------
+Mở version.json.
+
+Thay toàn bộ:
+
+Vanthu2006
+
+bằng username GitHub thật của bạn.
+
+Ví dụ username là:
+
+nguyenthu1990
+
+thì:
+
+https://github.com/Vanthu2006/MyTool
+
+đổi thành:
+
+https://github.com/nguyenthu1990/MyTool
+
+
+BƯỚC 5 - BẬT GITHUB PAGES
+--------------------------
+Trong repository:
+
+Settings
+→ Pages
+→ Build and deployment
+→ Source: Deploy from a branch
+→ Branch: main
+→ Folder: / (root)
+→ Save
+
+Sau khi GitHub triển khai xong, website thường có dạng:
+
+https://Vanthu2006.github.io/MyTool/
+
+
+BƯỚC 6 - TẠO RELEASE CHO MYTOOL
+--------------------------------
+Trong repository:
+
+Releases
+→ Create a new release
+
+Tag ví dụ:
+
+v0.8.0
+
+Upload file:
+
+MyTool_v0.8.0.zip
+
+hoặc:
+
+MyTool_Setup_v0.8.0.exe
+
+Sau đó Publish release.
+
+
+BƯỚC 7 - CẬP NHẬT version.json
+-------------------------------
+Ví dụ khi tung bản 0.9.0:
+
+{
+    "version": "0.9.0",
+    "release_date": "2026-08-20",
+    "file_size": "145 MB",
+    "download_url": "https://github.com/Vanthu2006/MyTool/releases/download/v0.9.0/MyTool_v0.9.0.zip",
+    "release_url": "https://github.com/Vanthu2006/MyTool/releases/tag/v0.9.0",
+    "github_url": "https://github.com/Vanthu2006/MyTool",
+    "mandatory": false,
+    "sha256": "",
+    "notes": [
+        "Sửa lỗi AI",
+        "Cải thiện downloader",
+        "Tối ưu render"
+    ]
+}
+
+Chỉ cần commit version.json mới.
+
+Trang web và MyTool đều có thể đọc phiên bản mới ngay.
+
+
+QUY TRÌNH MỖI LẦN TUNG BẢN MỚI
+===============================
+
+1. Build MyTool bản mới.
+2. Tạo file ZIP hoặc Setup EXE.
+3. Tạo GitHub Release.
+4. Upload file lên Release.
+5. Copy link download.
+6. Sửa version.json.
+7. Commit.
+8. Người dùng MyTool nhận thông báo cập nhật.
+
+
+LƯU Ý QUAN TRỌNG
+================
+
+KHÔNG đưa các thông tin sau vào website:
+
+- OpenAI API Key
+- Gemini API Key
+- Telegram Bot Token
+- Password
+- Secret Key
+
+Vì index.html, JavaScript và version.json đều có thể được người khác xem.
